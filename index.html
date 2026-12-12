@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brotherhood Affirmations</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --card: rgba(20, 20, 30, 0.7);
+  --accent: #f5d76e;
+  --text: #f0f0f5;
+  --muted: #a0a0b0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+#canvas-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+.nav {
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  width: 260px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem 1.5rem;
+  z-index: 10;
+  overflow-y: auto;
+}
+.nav h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.nav p { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+.nav a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 0.3rem;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+.nav a:hover, .nav a.active {
+  background: rgba(245, 215, 110, 0.15);
+  color: var(--accent);
+}
+.content {
+  margin-left: 260px;
+  position: relative;
+  z-index: 5;
+  padding: 4rem 3rem;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 4rem;
+}
+.hero h2 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, #fff, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 600px; }
+section {
+  margin: 6rem 0;
+  padding: 2.5rem;
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s forwards;
+}
+section h3 {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+section h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+}
+.quote {
+  margin: 1.5rem 0;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+  color: #e0e0e8;
+  line-height: 1.7;
+}
+.quote strong { color: var(--accent); font-style: normal; }
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 900px) {
+  .nav { width: 100%; height: auto; position: relative; }
+  .content { margin-left: 0; padding: 2rem 1.5rem; }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="canvas-container"></div>
+
+<nav class="nav">
+  <h1>Brotherhood</h1>
+  <p>Affirmations from the house</p>
+  <a href="#ben">Ben</a>
+  <a href="#mateo">Mateo</a>
+  <a href="#jediah">Jediah</a>
+  <a href="#nathan">Nathan</a>
+  <a href="#joel">Joel</a>
+  <a href="#dylan">Dylan</a>
+  <a href="#addison">Addison</a>
+  <a href="#jordan">Jordan</a>
+  <a href="#mattia">Mattia</a>
+  <a href="#prayer">Closing Prayer</a>
+</nav>
+
+<main class="content">
+  <div class="hero">
+    <h2>Seen. Loved.<br>Spoken Life Over.</h2>
+    <p>A collection of brothers affirming one another — cleaned and structured from the full session so every man can be clicked to and remembered.</p>
+  </div>
+
+  <section id="ben">
+    <h3>Ben</h3>
+    <div class="quote">You’re such a faithful guy. The way you’re leading us as a house — so loving but also so direct. You’re with us all the time, not above us.</div>
+    <div class="quote">You carry yourself like you’ve been through life. So much wisdom. A man who really initiates. You get a lot done and kept order in the house. So good at asking questions and listening. You’re going to be discipling so many men.</div>
+    <div class="quote">You’re more mature than a lot of us. Intentional with questions — it opens up new perspective. You balance leadership and being a peer perfectly. Never felt like “be careful, Ben’s here.” It’s “let’s have fun because Ben’s here.”</div>
+    <div class="quote">You have love. 1 Corinthians 13 — without love it’s nothing. You’re a loving leader who’s down here with us, not on a higher altar. Empowering. When you check in, there’s no condemnation — you want us to grow.</div>
+  </section>
+
+  <section id="mateo">
+    <h3>Mateo</h3>
+    <div class="quote">You came in quiet and timid, going to another country with random dudes. You’ve grown so much into confidence, manhood, and boldness — even asking to shoot a wedding. That’s integrity.</div>
+    <div class="quote">You’re so wise. A gift of giving wise advice. After that open conversation on the couch I could see you as a friend. Being Catholic has given perspective for sharing the gospel with open heart.</div>
+    <div class="quote">You’re coming out of a shell. At first it was harder to see past the creativity, but now I see Mateo — wise, deep, sometimes wild, able to have light conversations too. Detached from creativity in a healthy way. You’re a son of the Most High.</div>
+    <div class="quote">You chase deep conversations and wisdom, yet you have the goofy side. Duality of going deep and just chilling. Bold enough to call stuff out when needed. Awesome brother.</div>
+  </section>
+
+  <section id="jediah">
+    <h3>Jediah</h3>
+    <div class="quote">You’re a young shooter. Duality of radical servant and leader. Washing Matia’s feet was so powerful. Prayer night at the pier, worship night — fantastic. You carry the coolest amount of joy, whimsy, and goofiness. You gather people just by how God made you.</div>
+    <div class="quote">At 18 you’re on fire for Jesus in a way that stands out. Prophetic gift, vision, consecration, love. Not about age — about surrender. A little brother with so much integrity. You make sure every girl knows you have a girlfriend.</div>
+    <div class="quote">You steward faith so well. Discipline and love put into action. Radical servanthood. Example to the generation — you can still have fun, be yourself, and be submitted to the Lord. Joy of the Lord that draws people.</div>
+  </section>
+
+  <section id="nathan">
+    <h3>Nathan</h3>
+    <div class="quote">You’re a spark plug. Whatever room you go into, you bring light and joy. A people person with a heart to make people happy. Carry that light back to Portugal — the Lord has given you the ability to bring joy in different ways.</div>
+    <div class="quote">Multi-tool for the kingdom. Versatile — leading worship, singing, knowing Scripture, preaching. Raw and honest. Tapped in. You’ll give it to people straight. Teaching cooking — the chicken fajitas recipe is elite.</div>
+    <div class="quote">So energetic, full of joy. Explosive life. You wake people up. You know the ground under your feet is holy. You can be loud and you own it. Variety in who you are — even the quieter side shows depth.</div>
+  </section>
+
+  <section id="joel">
+    <h3>Joel</h3>
+    <div class="quote">Full of creativity, especially in media and clothing. You know what you’re doing — it’s a gift from heaven. Open to share insights and techniques. Learned more from being around you than in high school.</div>
+    <div class="quote">So spontaneous. Sometimes that pushes the rest of us, and it’s needed. Straightforward and respectful — like at In-N-Out. You know what’s right and say it clearly. Grown so much in not shrinking back. Unique reach with culture and media.</div>
+    <div class="quote">Passionate and humble at the same time. You own what you love without showing off how much you know. People are drawn to how passionate you are and how you see them. Living in the world but not of it — firm on faith while staying in the spaces God has you.</div>
+  </section>
+
+  <section id="dylan">
+    <h3>Dylan Bennett</h3>
+    <div class="quote">So knowledgeable on preaching and the Word. Actual experience. I can learn from you. The way you joke — borderline at times — but it’s how you treat people. Multiple sides: goofy funny spirit and serious authoritative older-brother leadership.</div>
+    <div class="quote">Uncontained flame. Holy Spirit falling out of you everywhere. Passion and competitive — you stand on convictions. Ability to say no is rare and will take you far in leadership. Keep that fire burning.</div>
+    <div class="quote">You said you wanted to be a pastor with such confidence. Man of your words. Grown so much. Challenger who brings new ideas and pulls people into prayer. Lead by example. Capacity is wild — little sleep, full schedule, still full of joy. You choose joy.</div>
+  </section>
+
+  <section id="addison">
+    <h3>Addison</h3>
+    <div class="quote">You make people feel so safe, seen, and empowered. Slow burn in the best way — shy at first, then goofy, but you catch on to people immediately. Incredible listener. You sit and think (and pray) before the next question instead of firing back.</div>
+    <div class="quote">One-on-ones are fire because I can talk and know you’re listening, remembering, and praying. Every week you remember the little stuff from before. So intentional. Love you, bro.</div>
+  </section>
+
+  <section id="jordan">
+    <h3>Jordan</h3>
+    <div class="quote">You carry such a passion for the lost. It’s been clear since day one. Within the first conversations I knew you’d been on multiple mission trips. You don’t even care about the logistics — you’re just about saving them. Zeal that is fire.</div>
+    <div class="quote">Excited to watch you under leadership and the church, that zeal burning while you surrender. You’re going to grow so much in leadership for the lost.</div>
+  </section>
+
+  <section id="mattia">
+    <h3>Mattia</h3>
+    <div class="quote">One of the people I distinctly remember from the first week. Successful businessman, had the car, the house, everything — and you never once bragged. Had to pry it out of you. Learner who’s vulnerable enough to open up where you want to grow.</div>
+    <div class="quote">Humble heart. Grabbing the mic at the award show to preach the gospel. Ability to admit when you’re wrong with humility while still holding your ground. You don’t roll over and die. That’s sick.</div>
+  </section>
+
+  <section id="prayer">
+    <h3>Closing Prayer</h3>
+    <div class="quote">Jesus, we’re just thankful, Lord. What a burden today is, Father God, to be around all these men of God who have all grown in you… Thankful for these friendships, for all the conversations, for all the encouragement… These encouraging words will just go back home with us… We’ll always be close to each other to remind each other of all the encouraging words we’ve heard today. In Jesus’ name, amen.</div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+camera.position.z = 50;
+
+// Particle system
+const particleCount = 4000;
+const geometry = new THREE.BufferGeometry();
+const positions = new Float32Array(particleCount * 3);
+const velocities = new Float32Array(particleCount * 3);
+
+for (let i = 0; i < particleCount * 3; i += 3) {
+  positions[i] = (Math.random() - 0.5) * 200;
+  positions[i+1] = (Math.random() - 0.5) * 200;
+  positions[i+2] = (Math.random() - 0.5) * 200;
+  velocities[i] = (Math.random() - 0.5) * 0.02;
+  velocities[i+1] = (Math.random() - 0.5) * 0.02;
+  velocities[i+2] = (Math.random() - 0.5) * 0.02;
+}
+
+geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+const material = new THREE.PointsMaterial({
+  color: 0xf5d76e,
+  size: 0.8,
+  transparent: true,
+  opacity: 0.7,
+  blending: THREE.AdditiveBlending
+});
+
+const particles = new THREE.Points(geometry, material);
+scene.add(particles);
+
+// Mouse interaction
+const mouse = new THREE.Vector2();
+const raycaster = new THREE.Raycaster();
+const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const mousePos = new THREE.Vector3();
+
+window.addEventListener('mousemove', (e) => {
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  raycaster.setFromCamera(mouse, camera);
+  raycaster.ray.intersectPlane(plane, mousePos);
+
+  const pos = particles.geometry.attributes.position.array;
+  for (let i = 0; i < particleCount; i++) {
+    const ix = i * 3;
+    // Gentle float
+    pos[ix] += velocities[ix];
+    pos[ix+1] += velocities[ix+1];
+    pos[ix+2] += velocities[ix+2];
+
+    // Mouse repulsion
+    const dx = pos[ix] - mousePos.x * 30;
+    const dy = pos[ix+1] - mousePos.y * 30;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 15) {
+      const force = (15 - dist) / 15;
+      pos[ix] += (dx / dist) * force * 0.5;
+      pos[ix+1] += (dy / dist) * force * 0.5;
+    }
+
+    // Wrap around
+    if (Math.abs(pos[ix]) > 100) velocities[ix] *= -1;
+    if (Math.abs(pos[ix+1]) > 100) velocities[ix+1] *= -1;
+    if (Math.abs(pos[ix+2]) > 100) velocities[ix+2] *= -1;
+  }
+  particles.geometry.attributes.position.needsUpdate = true;
+  particles.rotation.y += 0.0005;
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Smooth scroll highlight
+const links = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section').forEach(section => {
+    const sectionTop = section.offsetTop;
+    if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
+  });
+  links.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
