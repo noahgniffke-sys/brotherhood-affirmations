@@ -3,125 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brotherhood Affirmations</title>
+<title>Los Jardines 2026 Words of Wisdom</title>
 <style>
 :root {
-  --bg: #0a0a0f;
-  --card: rgba(20, 20, 30, 0.7);
-  --accent: #f5d76e;
-  --text: #f0f0f5;
+  --bg: #050508;
+  --gold: #f5d76e;
+  --text: #f5f5f7;
   --muted: #a0a0b0;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;
 }
-#canvas-container {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  z-index: 0;
-}
-.nav {
-  position: fixed;
-  top: 0; left: 0;
-  height: 100vh;
-  width: 260px;
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(12px);
-  border-right: 1px solid rgba(255,255,255,0.08);
-  padding: 2rem 1.5rem;
-  z-index: 10;
-  overflow-y: auto;
-}
-.nav h1 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-.nav p { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
-.nav a {
-  display: block;
-  color: var(--text);
-  text-decoration: none;
-  padding: 0.6rem 0.8rem;
-  border-radius: 8px;
-  margin-bottom: 0.3rem;
-  transition: all 0.2s;
-  font-size: 0.95rem;
-}
-.nav a:hover, .nav a.active {
-  background: rgba(245, 215, 110, 0.15);
-  color: var(--accent);
-}
-.content {
-  margin-left: 260px;
-  position: relative;
-  z-index: 5;
-  padding: 4rem 3rem;
-}
-.hero {
+#canvas-container { position: fixed; inset: 0; z-index: 0; }
+
+.cover {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
-  padding-bottom: 4rem;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(5,5,8,0.95));
 }
-.hero h2 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+.cover img.group {
+  width: min(900px, 90vw);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  margin-bottom: 2rem;
+}
+.cover h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
   font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-  background: linear-gradient(90deg, #fff, var(--accent));
+  background: linear-gradient(90deg, #fff, var(--gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  line-height: 1.05;
 }
-.hero p { font-size: 1.2rem; color: var(--muted); max-width: 600px; }
-section {
-  margin: 6rem 0;
-  padding: 2.5rem;
-  background: var(--card);
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,0.06);
-  backdrop-filter: blur(10px);
-  opacity: 0;
-  transform: translateY(40px);
-  animation: fadeUp 0.8s forwards;
-}
-section h3 {
-  font-size: 2.2rem;
-  color: var(--accent);
-  margin-bottom: 1.5rem;
+.cover p { font-size: 1.3rem; color: var(--muted); margin-top: 1rem; }
+
+.cards-section {
   position: relative;
+  z-index: 2;
+  padding: 4rem 1.5rem 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
 }
-section h3::after {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--accent);
-  margin-top: 0.5rem;
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
-.quote {
-  margin: 1.5rem 0;
-  padding-left: 1.2rem;
-  border-left: 3px solid var(--accent);
-  font-style: italic;
-  color: #e0e0e8;
-  line-height: 1.7;
+.card {
+  position: relative;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
-.quote strong { color: var(--accent); font-style: normal; }
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
+.card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+.card img.bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
 }
-@media (max-width: 900px) {
-  .nav { width: 100%; height: auto; position: relative; }
-  .content { margin-left: 0; padding: 2rem 1.5rem; }
+.card .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+.card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.expanded {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+  padding: 2rem 1.5rem 4rem;
+}
+.expanded.active { display: block; }
+.expanded-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(15,15,20,0.9);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(245,215,110,0.2);
+}
+.expanded h2 { font-size: 2.4rem; color: var(--gold); margin-bottom: 1rem; }
+.expanded .theme { color: var(--muted); margin-bottom: 1.5rem; font-style: italic; }
+.expanded .verse { background: rgba(245,215,110,0.08); padding: 1rem; border-radius: 10px; margin: 1rem 0; border-left: 3px solid var(--gold); }
+.expanded .quote { margin: 1.2rem 0; padding-left: 1rem; border-left: 2px solid rgba(245,215,110,0.4); line-height: 1.7; }
+.close-btn {
+  position: sticky; top: 1rem; float: right;
+  background: var(--gold); color: #000; border: none;
+  padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-weight: 600;
+}
+
+.prayer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(to top, #000, transparent);
+}
+.prayer h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+.prayer p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; line-height: 1.8; color: #e0e0e8; }
+
+@media (max-width: 700px) {
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .card { height: 280px; }
 }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -129,97 +139,196 @@ section h3::after {
 <body>
 <div id="canvas-container"></div>
 
-<nav class="nav">
-  <h1>Brotherhood</h1>
-  <p>Affirmations from the house</p>
-  <a href="#ben">Ben</a>
-  <a href="#mateo">Mateo</a>
-  <a href="#jediah">Jediah</a>
-  <a href="#nathan">Nathan</a>
-  <a href="#joel">Joel</a>
-  <a href="#dylan">Dylan</a>
-  <a href="#addison">Addison</a>
-  <a href="#jordan">Jordan</a>
-  <a href="#mattia">Mattia</a>
-  <a href="#prayer">Closing Prayer</a>
-</nav>
+<div class="cover">
+  <img class="group" src="https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/group-cover.jpg" alt="Los Jardines 2026" onerror="this.src='https://placehold.co/900x500/111/f5d76e?text=Los+Jardines+2026'">
+  <h1>Los Jardines 2026<br>Words of Wisdom</h1>
+  <p>Scroll to see the brothers. Tap a card to open the words spoken over him.</p>
+</div>
 
-<main class="content">
-  <div class="hero">
-    <h2>Seen. Loved.<br>Spoken Life Over.</h2>
-    <p>A collection of brothers affirming one another — cleaned and structured from the full session so every man can be clicked to and remembered.</p>
-  </div>
+<section class="cards-section">
+  <div class="cards-grid" id="cards"></div>
+</section>
 
-  <section id="ben">
-    <h3>Ben</h3>
-    <div class="quote">You’re such a faithful guy. The way you’re leading us as a house — so loving but also so direct. You’re with us all the time, not above us.</div>
-    <div class="quote">You carry yourself like you’ve been through life. So much wisdom. A man who really initiates. You get a lot done and kept order in the house. So good at asking questions and listening. You’re going to be discipling so many men.</div>
-    <div class="quote">You’re more mature than a lot of us. Intentional with questions — it opens up new perspective. You balance leadership and being a peer perfectly. Never felt like “be careful, Ben’s here.” It’s “let’s have fun because Ben’s here.”</div>
-    <div class="quote">You have love. 1 Corinthians 13 — without love it’s nothing. You’re a loving leader who’s down here with us, not on a higher altar. Empowering. When you check in, there’s no condemnation — you want us to grow.</div>
-  </section>
+<div class="expanded" id="expanded">
+  <div class="expanded-inner" id="expanded-content"></div>
+</div>
 
-  <section id="mateo">
-    <h3>Mateo</h3>
-    <div class="quote">You came in quiet and timid, going to another country with random dudes. You’ve grown so much into confidence, manhood, and boldness — even asking to shoot a wedding. That’s integrity.</div>
-    <div class="quote">You’re so wise. A gift of giving wise advice. After that open conversation on the couch I could see you as a friend. Being Catholic has given perspective for sharing the gospel with open heart.</div>
-    <div class="quote">You’re coming out of a shell. At first it was harder to see past the creativity, but now I see Mateo — wise, deep, sometimes wild, able to have light conversations too. Detached from creativity in a healthy way. You’re a son of the Most High.</div>
-    <div class="quote">You chase deep conversations and wisdom, yet you have the goofy side. Duality of going deep and just chilling. Bold enough to call stuff out when needed. Awesome brother.</div>
-  </section>
-
-  <section id="jediah">
-    <h3>Jediah</h3>
-    <div class="quote">You’re a young shooter. Duality of radical servant and leader. Washing Matia’s feet was so powerful. Prayer night at the pier, worship night — fantastic. You carry the coolest amount of joy, whimsy, and goofiness. You gather people just by how God made you.</div>
-    <div class="quote">At 18 you’re on fire for Jesus in a way that stands out. Prophetic gift, vision, consecration, love. Not about age — about surrender. A little brother with so much integrity. You make sure every girl knows you have a girlfriend.</div>
-    <div class="quote">You steward faith so well. Discipline and love put into action. Radical servanthood. Example to the generation — you can still have fun, be yourself, and be submitted to the Lord. Joy of the Lord that draws people.</div>
-  </section>
-
-  <section id="nathan">
-    <h3>Nathan</h3>
-    <div class="quote">You’re a spark plug. Whatever room you go into, you bring light and joy. A people person with a heart to make people happy. Carry that light back to Portugal — the Lord has given you the ability to bring joy in different ways.</div>
-    <div class="quote">Multi-tool for the kingdom. Versatile — leading worship, singing, knowing Scripture, preaching. Raw and honest. Tapped in. You’ll give it to people straight. Teaching cooking — the chicken fajitas recipe is elite.</div>
-    <div class="quote">So energetic, full of joy. Explosive life. You wake people up. You know the ground under your feet is holy. You can be loud and you own it. Variety in who you are — even the quieter side shows depth.</div>
-  </section>
-
-  <section id="joel">
-    <h3>Joel</h3>
-    <div class="quote">Full of creativity, especially in media and clothing. You know what you’re doing — it’s a gift from heaven. Open to share insights and techniques. Learned more from being around you than in high school.</div>
-    <div class="quote">So spontaneous. Sometimes that pushes the rest of us, and it’s needed. Straightforward and respectful — like at In-N-Out. You know what’s right and say it clearly. Grown so much in not shrinking back. Unique reach with culture and media.</div>
-    <div class="quote">Passionate and humble at the same time. You own what you love without showing off how much you know. People are drawn to how passionate you are and how you see them. Living in the world but not of it — firm on faith while staying in the spaces God has you.</div>
-  </section>
-
-  <section id="dylan">
-    <h3>Dylan Bennett</h3>
-    <div class="quote">So knowledgeable on preaching and the Word. Actual experience. I can learn from you. The way you joke — borderline at times — but it’s how you treat people. Multiple sides: goofy funny spirit and serious authoritative older-brother leadership.</div>
-    <div class="quote">Uncontained flame. Holy Spirit falling out of you everywhere. Passion and competitive — you stand on convictions. Ability to say no is rare and will take you far in leadership. Keep that fire burning.</div>
-    <div class="quote">You said you wanted to be a pastor with such confidence. Man of your words. Grown so much. Challenger who brings new ideas and pulls people into prayer. Lead by example. Capacity is wild — little sleep, full schedule, still full of joy. You choose joy.</div>
-  </section>
-
-  <section id="addison">
-    <h3>Addison</h3>
-    <div class="quote">You make people feel so safe, seen, and empowered. Slow burn in the best way — shy at first, then goofy, but you catch on to people immediately. Incredible listener. You sit and think (and pray) before the next question instead of firing back.</div>
-    <div class="quote">One-on-ones are fire because I can talk and know you’re listening, remembering, and praying. Every week you remember the little stuff from before. So intentional. Love you, bro.</div>
-  </section>
-
-  <section id="jordan">
-    <h3>Jordan</h3>
-    <div class="quote">You carry such a passion for the lost. It’s been clear since day one. Within the first conversations I knew you’d been on multiple mission trips. You don’t even care about the logistics — you’re just about saving them. Zeal that is fire.</div>
-    <div class="quote">Excited to watch you under leadership and the church, that zeal burning while you surrender. You’re going to grow so much in leadership for the lost.</div>
-  </section>
-
-  <section id="mattia">
-    <h3>Mattia</h3>
-    <div class="quote">One of the people I distinctly remember from the first week. Successful businessman, had the car, the house, everything — and you never once bragged. Had to pry it out of you. Learner who’s vulnerable enough to open up where you want to grow.</div>
-    <div class="quote">Humble heart. Grabbing the mic at the award show to preach the gospel. Ability to admit when you’re wrong with humility while still holding your ground. You don’t roll over and die. That’s sick.</div>
-  </section>
-
-  <section id="prayer">
-    <h3>Closing Prayer</h3>
-    <div class="quote">Jesus, we’re just thankful, Lord. What a burden today is, Father God, to be around all these men of God who have all grown in you… Thankful for these friendships, for all the conversations, for all the encouragement… These encouraging words will just go back home with us… We’ll always be close to each other to remind each other of all the encouraging words we’ve heard today. In Jesus’ name, amen.</div>
-  </section>
-</main>
+<div class="prayer">
+  <h2>A Prayer of Power</h2>
+  <p>Jesus, we’re just thankful, Lord. What a burden today is, Father God, to be around all these men of God who have all grown in you… Thankful for these friendships, for all the conversations, for all the encouragement… These encouraging words will just go back home with us… We’ll always be close to each other to remind each other of all the encouraging words we’ve heard today. In Jesus’ name, amen.</p>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+const people = [
+  {
+    name: "Ben",
+    theme: "Faithful Leader Who Initiates",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/ben.jpg",
+    verse: "1 Corinthians 13:2 — If I have the gift of prophecy and can fathom all mysteries and all knowledge… but do not have love, I am nothing.",
+    quotes: [
+      "You’re such a faithful guy. Leading us as a house — loving but direct. With us all the time, not above us.",
+      "You carry yourself like you’ve been through life. So much wisdom. A man who initiates and gets things done.",
+      "You balance leadership and being a peer perfectly. Never felt like we had to be careful because Ben was there.",
+      "You have love. Empowering without condemnation. You want us to grow."
+    ]
+  },
+  {
+    name: "Mateo",
+    theme: "Wise Friend Stepping Out of the Shell",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/mateo.jpg",
+    verse: "Proverbs 27:17 — As iron sharpens iron, so one person sharpens another.",
+    quotes: [
+      "You came in quiet and grew into confidence and boldness. Integrity in asking to shoot a wedding.",
+      "So wise. A gift of giving wise advice. Catholic background giving open-hearted perspective for the gospel.",
+      "Coming out of a shell. Deep and light at the same time. Son of the Most High.",
+      "You chase wisdom and have the goofy side. Bold enough to call things out."
+    ]
+  },
+  {
+    name: "Jediah",
+    theme: "Joyful Servant Who Gathers",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/jediah.jpg",
+    verse: "John 13:14 — Now that I, your Lord and Teacher, have washed your feet, you also should wash one another’s feet.",
+    quotes: [
+      "Radical servant and leader. Washing Matia’s feet was powerful. Prayer and worship nights were fantastic.",
+      "You carry joy, whimsy, and goofiness that gathers people. God made you that way.",
+      "At 18, on fire for Jesus. Prophetic gift and integrity. Little brother with so much character.",
+      "You steward faith well. Example that you can have fun, be yourself, and still be submitted to the Lord."
+    ]
+  },
+  {
+    name: "Nathan",
+    theme: "Spark Plug of Joy",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/nathan.jpg",
+    verse: "Romans 15:13 — May the God of hope fill you with all joy and peace as you trust in him.",
+    quotes: [
+      "You’re a spark plug. You bring light and joy into every room. People person who makes others happy.",
+      "Multi-tool for the kingdom — worship, Scripture, preaching. Raw, honest, and tapped in.",
+      "Energetic, explosive life. You wake people up and own who God made you to be."
+    ]
+  },
+  {
+    name: "Joel",
+    theme: "Creative Passion with Humility",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/joel.jpg",
+    verse: "Exodus 35:31 — He has filled him with the Spirit of God, with wisdom, with understanding, with knowledge and with all kinds of skills.",
+    quotes: [
+      "Full of creativity in media and clothing. Gift from heaven. Open to share everything you know.",
+      "Spontaneous and straightforward. Grown in not shrinking back. Unique cultural and media reach.",
+      "Passionate and humble at the same time. Living in the world but not of it — firm on faith."
+    ]
+  },
+  {
+    name: "Dylan",
+    theme: "Uncontained Fire of Passion",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/dylan.jpg",
+    verse: "Jeremiah 20:9 — His word is in my heart like a fire, a fire shut up in my bones.",
+    quotes: [
+      "Knowledgeable on preaching and the Word. Multiple sides — goofy and authoritative.",
+      "Uncontained flame. Holy Spirit falling out of you. Passion and the ability to stand on conviction.",
+      "You said you wanted to be a pastor with confidence. Lead by example. You choose joy even with little sleep."
+    ]
+  },
+  {
+    name: "Addison",
+    theme: "Intentional Listener Who Sees",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/addison.jpg",
+    verse: "James 1:19 — Everyone should be quick to listen, slow to speak and slow to become angry.",
+    quotes: [
+      "You make people feel safe, seen, and empowered. Incredible listener who thinks and prays before responding.",
+      "One-on-ones are life-giving because you remember and pray. So intentional."
+    ]
+  },
+  {
+    name: "Jordan",
+    theme: "Zeal for the Lost",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/jordan.jpg",
+    verse: "Luke 19:10 — For the Son of Man came to seek and to save the lost.",
+    quotes: [
+      "Passion for the lost has been clear since day one. Multiple mission trips. You don’t care about logistics — you’re about saving them.",
+      "Excited to watch that zeal burn under leadership. You’re going to grow so much."
+    ]
+  },
+  {
+    name: "Mattia",
+    theme: "Humble Learner with Strength",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/mattia.jpg",
+    verse: "Proverbs 11:2 — When pride comes, then comes disgrace, but with humility comes wisdom.",
+    quotes: [
+      "Successful in every way and never once bragged. Vulnerable learner who opens up to grow.",
+      "Humble heart. Grabbed the mic to preach the gospel. Admits when wrong with humility while holding ground."
+    ]
+  },
+  {
+    name: "Big Zo",
+    theme: "Voice That Carries Weight",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/bigzo.jpg",
+    verse: "Proverbs 18:21 — The tongue has the power of life and death.",
+    quotes: [
+      "Every conversation feels genuine. You invite people into realness. Your voice carries weight for men and this generation."
+    ]
+  },
+  {
+    name: "The Intentional One",
+    theme: "Man of Initiation",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/intentional.jpg",
+    verse: "Proverbs 27:17 — As iron sharpens iron, so one person sharpens another.",
+    quotes: [
+      "Note waiting in quiet time. Intentional with every person. Man of initiation who will wreck men with intentionality."
+    ]
+  },
+  {
+    name: "Brazilian Brother",
+    theme: "Friend Who Loves the Lord",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/brazilian.jpg",
+    verse: "John 15:15 — I no longer call you servants… Instead, I have called you friends.",
+    quotes: [
+      "From the jump it was clear you love the Lord. Friend through faith and soccer. You dive straight into relationships."
+    ]
+  },
+  {
+    name: "Jenny",
+    theme: "Little Brother with Integrity",
+    bg: "https://raw.githubusercontent.com/noahgniffke-sys/brotherhood-affirmations/main/cards/jenny.jpg",
+    verse: "1 Timothy 4:12 — Don’t let anyone look down on you because you are young, but set an example for the believers.",
+    quotes: [
+      "Funny, bold, and full of integrity. You make sure every girl knows you have a girlfriend. Glad the Lord gave me a little brother."
+    ]
+  }
+];
+
+const cardsEl = document.getElementById('cards');
+people.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <img class="bg" src="${p.bg}" alt="">
+    <div class="overlay"><h3>${p.name}</h3></div>
+  `;
+  card.onclick = () => openCard(i);
+  cardsEl.appendChild(card);
+});
+
+function openCard(i) {
+  const p = people[i];
+  document.getElementById('expanded-content').innerHTML = `
+    <button class="close-btn" onclick="closeCard()">Close</button>
+    <h2>${p.name}</h2>
+    <div class="theme">${p.theme}</div>
+    <div class="verse">${p.verse}</div>
+    ${p.quotes.map(q => `<div class="quote">${q}</div>`).join('')}
+  `;
+  document.getElementById('expanded').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCard() {
+  document.getElementById('expanded').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Particle background
 const container = document.getElementById('canvas-container');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -227,80 +336,57 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
-
 camera.position.z = 50;
 
-// Particle system
-const particleCount = 4000;
+const particleCount = 3500;
 const geometry = new THREE.BufferGeometry();
 const positions = new Float32Array(particleCount * 3);
 const velocities = new Float32Array(particleCount * 3);
-
 for (let i = 0; i < particleCount * 3; i += 3) {
   positions[i] = (Math.random() - 0.5) * 200;
   positions[i+1] = (Math.random() - 0.5) * 200;
   positions[i+2] = (Math.random() - 0.5) * 200;
-  velocities[i] = (Math.random() - 0.5) * 0.02;
-  velocities[i+1] = (Math.random() - 0.5) * 0.02;
-  velocities[i+2] = (Math.random() - 0.5) * 0.02;
+  velocities[i] = (Math.random() - 0.5) * 0.015;
+  velocities[i+1] = (Math.random() - 0.5) * 0.015;
+  velocities[i+2] = (Math.random() - 0.5) * 0.015;
 }
-
 geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-const material = new THREE.PointsMaterial({
-  color: 0xf5d76e,
-  size: 0.8,
-  transparent: true,
-  opacity: 0.7,
-  blending: THREE.AdditiveBlending
-});
-
+const material = new THREE.PointsMaterial({ color: 0xf5d76e, size: 0.7, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
 const particles = new THREE.Points(geometry, material);
 scene.add(particles);
 
-// Mouse interaction
 const mouse = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
 const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 const mousePos = new THREE.Vector3();
-
-window.addEventListener('mousemove', (e) => {
+window.addEventListener('mousemove', e => {
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
 });
 
 function animate() {
   requestAnimationFrame(animate);
-
   raycaster.setFromCamera(mouse, camera);
   raycaster.ray.intersectPlane(plane, mousePos);
-
   const pos = particles.geometry.attributes.position.array;
   for (let i = 0; i < particleCount; i++) {
     const ix = i * 3;
-    // Gentle float
     pos[ix] += velocities[ix];
     pos[ix+1] += velocities[ix+1];
     pos[ix+2] += velocities[ix+2];
-
-    // Mouse repulsion
     const dx = pos[ix] - mousePos.x * 30;
     const dy = pos[ix+1] - mousePos.y * 30;
     const dist = Math.sqrt(dx*dx + dy*dy);
-    if (dist < 15) {
-      const force = (15 - dist) / 15;
-      pos[ix] += (dx / dist) * force * 0.5;
-      pos[ix+1] += (dy / dist) * force * 0.5;
+    if (dist < 12) {
+      const force = (12 - dist) / 12;
+      pos[ix] += (dx / dist) * force * 0.4;
+      pos[ix+1] += (dy / dist) * force * 0.4;
     }
-
-    // Wrap around
     if (Math.abs(pos[ix]) > 100) velocities[ix] *= -1;
     if (Math.abs(pos[ix+1]) > 100) velocities[ix+1] *= -1;
-    if (Math.abs(pos[ix+2]) > 100) velocities[ix+2] *= -1;
   }
   particles.geometry.attributes.position.needsUpdate = true;
-  particles.rotation.y += 0.0005;
-
+  particles.rotation.y += 0.0004;
   renderer.render(scene, camera);
 }
 animate();
@@ -309,20 +395,6 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-// Smooth scroll highlight
-const links = document.querySelectorAll('.nav a');
-window.addEventListener('scroll', () => {
-  let current = '';
-  document.querySelectorAll('section').forEach(section => {
-    const sectionTop = section.offsetTop;
-    if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
-  });
-  links.forEach(a => {
-    a.classList.remove('active');
-    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
-  });
 });
 </script>
 </body>
